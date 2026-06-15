@@ -1,0 +1,84 @@
+<div class="h-dvh overflow-hidden bg-gray-100">
+  <app-contacts-header />
+
+  <div
+    class="box-border flex h-dvh flex-col overflow-hidden px-4 pb-4 pt-[4.25rem] sm:px-6 sm:pb-6 sm:pt-[4.75rem] lg:px-8 lg:pb-8"
+  >
+    <div
+      class="mx-auto flex min-h-0 w-full max-w-[1600px] flex-1 flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm"
+    >
+      <div class="flex min-h-0 flex-1 flex-col lg:flex-row">
+        <!-- Contact list: 35% -->
+        <section
+          class="flex min-h-0 w-full flex-col border-gray-200 lg:w-[35%] lg:shrink-0 lg:border-r"
+          [class.max-lg:hidden]="showMobileDetails()"
+        >
+          <div class="flex shrink-0 items-center justify-between border-b border-gray-200 px-4 py-4 sm:px-6">
+            <div class="flex items-center gap-3">
+              <button
+                type="button"
+                class="rounded-lg p-2 text-gray-500 hover:bg-gray-100 lg:hidden"
+                aria-label="Open menu"
+              >
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+              </button>
+              <h2 class="text-lg font-semibold text-gray-900 sm:text-xl">Contacts</h2>
+            </div>
+
+            <div class="flex items-center gap-1">
+              <button
+                type="button"
+                class="rounded-full border border-gray-200 p-2 text-gray-500 transition hover:bg-gray-50 hover:text-gray-700"
+                aria-label="Previous contact"
+                (click)="onPrevious()"
+              >
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                class="rounded-full border border-gray-200 p-2 text-gray-500 transition hover:bg-gray-50 hover:text-gray-700"
+                aria-label="Next contact"
+                (click)="onNext()"
+              >
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="min-h-0 flex-1 overflow-hidden">
+            <app-contact-list (contactSelected)="onContactSelected()" />
+          </div>
+        </section>
+
+        <!-- Contact details: 65% -->
+        <section
+          class="flex min-h-0 w-full flex-1 flex-col lg:w-[65%]"
+          [class.max-lg:hidden]="!showMobileDetails()"
+        >
+          @if (showMobileDetails()) {
+            <button
+              type="button"
+              class="flex shrink-0 items-center gap-1 border-b border-gray-200 px-4 py-3 text-sm font-medium text-brand-600 lg:hidden"
+              (click)="backToList()"
+            >
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+              Back to contacts
+            </button>
+          }
+
+          <div class="min-h-0 flex-1 overflow-hidden">
+            <app-contact-details />
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
